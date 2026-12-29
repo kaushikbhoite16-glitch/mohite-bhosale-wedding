@@ -301,11 +301,13 @@ export const WEDDING_DATA = {
 
   music: {
     songTitle: 'कुडमयी',
-    src: '/music/kudmayi.mp3',
-    statusStopped: 'पार्श्वसंगीत सुरू करा',
+    youtubeVideoId: '3qpxJEp4Ec4', // अधिकृत Saregama Music – Kudmayi (Film Version)
+    fallbackVideoId: 'Ar6rcB6hVwo', // अधिकृत Saregama Music – Kudmayi (Sachet Tandon)
+    officialWatchUrl: 'https://www.youtube.com/watch?v=3qpxJEp4Ec4',
+    statusReady: 'पार्श्वसंगीत सुरू करा',
     statusPlaying: 'पार्श्वसंगीत सुरू आहे',
     statusPaused: 'पार्श्वसंगीत थांबवले आहे',
-    missingFileToast: 'पार्श्वसंगीतासाठी कृपया public/music/kudmayi.mp3 फाइल ठेवा.',
+    errorToast: 'पार्श्वसंगीत लोड होऊ शकले नाही. कृपया इंटरनेट तपासा.',
   },
 
   closing: {

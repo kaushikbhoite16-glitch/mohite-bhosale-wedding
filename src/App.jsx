@@ -18,19 +18,55 @@ import CalendarModal from './components/CalendarModal';
 
 const MUSIC_PREF_KEY = 'mohite_bhosale_music_pref';
 
+/**
+ * Load the official YouTube IFrame Player API once per session.
+ */
+function loadYouTubeIframeApi() {
+  if (typeof window === 'undefined') return Promise.reject();
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+
+  if (!window.__ytApiPromise) {
+    window.__ytApiPromise = new Promise((resolve) => {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prevReady === 'function') prevReady();
+        resolve(window.YT);
+      };
+
+      const existing = document.querySelector(
+        'script[src="https://www.youtube.com/iframe_api"]'
+      );
+      if (!existing) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+    });
+  }
+
+  return window.__ytApiPromise;
+}
+
 export default function App() {
   const [isOpened, setIsOpened] = useState(false);
   const [musicStatus, setMusicStatus] = useState(() => {
-    if (typeof window === 'undefined') return 'stopped';
+    if (typeof window === 'undefined') return 'ready';
     return window.sessionStorage.getItem(MUSIC_PREF_KEY) === 'paused'
       ? 'paused'
-      : 'stopped';
+      : 'ready';
   });
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+
   const petalRef = useRef(null);
   const toastTimerRef = useRef(null);
-  const audioRef = useRef(null);
+  const ytContainerRef = useRef(null);
+  const ytPlayerRef = useRef(null);
+  const ytReadyRef = useRef(false);
+  const usedFallbackRef = useRef(false);
+  const statusRef = useRef(musicStatus);
+  statusRef.current = musicStatus;
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -38,55 +74,131 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToastMessage(''), 3500);
   };
 
-  const playKudmayi = async (notifyIfMissing = false) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
+  const attemptStartPlayback = () => {
+    const player = ytPlayerRef.current;
+    if (!player || !ytReadyRef.current) return;
     try {
-      await audio.play();
-      setMusicStatus('playing');
-      window.sessionStorage.setItem(MUSIC_PREF_KEY, 'playing');
+      player.unMute();
+      player.setVolume(80);
+      player.playVideo();
     } catch {
-      setMusicStatus((prev) => (prev === 'playing' ? 'paused' : prev));
-      if (notifyIfMissing) {
-        showToast(WEDDING_DATA.music.missingFileToast);
-      }
+      // Autoplay blocked or player not ready; UI remains honest until PLAYING event
     }
   };
 
-  const pauseKudmayi = () => {
-    const audio = audioRef.current;
-    if (audio && !audio.paused) {
-      audio.pause();
-    }
-    setMusicStatus('paused');
-    window.sessionStorage.setItem(MUSIC_PREF_KEY, 'paused');
-  };
-
+  // Single persistent official YouTube IFrame Player API instance
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return undefined;
+    let isMounted = true;
 
-    const handleEnded = () => {
-      if (!audio.loop) setMusicStatus('stopped');
-    };
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (!isMounted || !ytContainerRef.current || ytPlayerRef.current) return;
 
-    const handleError = () => {
-      setMusicStatus((prev) => (prev === 'playing' ? 'stopped' : prev));
-    };
+        ytPlayerRef.current = new YT.Player(ytContainerRef.current, {
+          width: '200',
+          height: '113',
+          videoId: WEDDING_DATA.music.youtubeVideoId,
+          playerVars: {
+            autoplay: 1,
+            loop: 1,
+            playlist: WEDDING_DATA.music.youtubeVideoId,
+            controls: 0,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1,
+            enablejsapi: 1,
+            origin: window.location.origin,
+          },
+          events: {
+            onReady: (event) => {
+              if (!isMounted) return;
+              ytReadyRef.current = true;
+              const pref = window.sessionStorage.getItem(MUSIC_PREF_KEY);
+              if (pref !== 'paused') {
+                try {
+                  event.target.unMute();
+                  event.target.setVolume(80);
+                  event.target.playVideo();
+                } catch {
+                  // Browser blocked autoplay with sound; status remains 'ready'
+                }
+              }
+            },
+            onStateChange: (event) => {
+              if (!isMounted) return;
+              const state = event.data;
+              if (state === YT.PlayerState.PLAYING) {
+                setMusicStatus('playing');
+                window.sessionStorage.setItem(MUSIC_PREF_KEY, 'playing');
+              } else if (state === YT.PlayerState.PAUSED) {
+                setMusicStatus('paused');
+              } else if (state === YT.PlayerState.ENDED) {
+                // Ensure continuous looping
+                event.target.playVideo();
+              }
+            },
+            onError: (event) => {
+              if (!isMounted) return;
+              // If primary video is blocked from embedding (101/150), fall back to second official Saregama upload
+              if (
+                !usedFallbackRef.current &&
+                (event.data === 101 || event.data === 150) &&
+                WEDDING_DATA.music.fallbackVideoId
+              ) {
+                usedFallbackRef.current = true;
+                event.target.loadVideoById({
+                  videoId: WEDDING_DATA.music.fallbackVideoId,
+                });
+                return;
+              }
+              setMusicStatus('ready');
+              showToast(WEDDING_DATA.music.errorToast);
+            },
+          },
+        });
+      })
+      .catch(() => {
+        if (isMounted) setMusicStatus('ready');
+      });
 
-    audio.addEventListener('ended', handleEnded);
-    audio.addEventListener('error', handleError);
     return () => {
-      audio.removeEventListener('ended', handleEnded);
-      audio.removeEventListener('error', handleError);
+      isMounted = false;
+      if (ytPlayerRef.current && typeof ytPlayerRef.current.destroy === 'function') {
+        ytPlayerRef.current.destroy();
+        ytPlayerRef.current = null;
+        ytReadyRef.current = false;
+      }
+    };
+  }, []);
+
+  // If browser blocked autoplay, start music immediately on visitor's first interaction
+  useEffect(() => {
+    const handleFirstInteraction = (e) => {
+      if (statusRef.current === 'playing' || statusRef.current === 'paused') {
+        return;
+      }
+      const pref = window.sessionStorage.getItem(MUSIC_PREF_KEY);
+      if (pref === 'paused') return;
+
+      // Avoid double-triggering if user clicked inside the MusicPlayer toggle button itself
+      const musicRegion = e.target?.closest?.('[aria-label="पार्श्वसंगीत नियंत्रक"]');
+      if (musicRegion) return;
+
+      attemptStartPlayback();
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
     };
   }, []);
 
   const handleOpenStart = () => {
-    const savedPref = window.sessionStorage.getItem(MUSIC_PREF_KEY);
-    if (savedPref !== 'paused') {
-      playKudmayi(false);
+    const pref = window.sessionStorage.getItem(MUSIC_PREF_KEY);
+    if (pref !== 'paused' && statusRef.current !== 'playing') {
+      attemptStartPlayback();
     }
   };
 
@@ -95,10 +207,19 @@ export default function App() {
   };
 
   const handleToggleMusic = () => {
+    const player = ytPlayerRef.current;
+    if (!player || !ytReadyRef.current) {
+      showToast('पार्श्वसंगीत तयार होत आहे, कृपया पुन्हा प्रयत्न करा.');
+      return;
+    }
+
     if (musicStatus === 'playing') {
-      pauseKudmayi();
+      player.pauseVideo();
+      setMusicStatus('paused');
+      window.sessionStorage.setItem(MUSIC_PREF_KEY, 'paused');
     } else {
-      playKudmayi(true);
+      window.sessionStorage.setItem(MUSIC_PREF_KEY, 'playing');
+      attemptStartPlayback();
     }
   };
 
@@ -128,13 +249,13 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-ivory text-maroon-900">
-        {/* Single Persistent Audio Instance for "कुडमयी" */}
-        <audio
-          ref={audioRef}
-          src={WEDDING_DATA.music.src}
-          loop
-          preload="none"
-        />
+        {/* Single Persistent Official YouTube IFrame Player (kept off-viewport so it never obscures UI) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -left-[9999px] top-0 h-[113px] w-[200px] overflow-hidden opacity-0"
+        >
+          <div ref={ytContainerRef} />
+        </div>
 
         {/* Opening Animation Gate */}
         <OpeningGate
@@ -163,10 +284,12 @@ export default function App() {
 
         <ClosingSection onCopyLink={handleCopyLink} />
 
-        {/* Floating Kudmayi Music Player */}
-        {isOpened && (
-          <MusicPlayer status={musicStatus} onToggle={handleToggleMusic} />
-        )}
+        {/* Floating Kudmayi Music Player (displayed immediately even if autoplay is blocked) */}
+        <MusicPlayer
+          status={musicStatus}
+          isOpeningOpen={!isOpened}
+          onToggle={handleToggleMusic}
+        />
 
         {/* Calendar Sheet Modal */}
         <CalendarModal
@@ -180,7 +303,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-32 left-1/2 z-50 -translate-x-1/2 rounded-full border border-gold-400 bg-maroon-900 px-5 py-2.5 text-center text-xs font-semibold text-ivory shadow-xl sm:bottom-8 sm:text-sm"
+            className="fixed bottom-32 left-1/2 z-[70] -translate-x-1/2 rounded-full border border-gold-400 bg-maroon-900 px-5 py-2.5 text-center text-xs font-semibold text-ivory shadow-xl sm:bottom-8 sm:text-sm"
           >
             {toastMessage}
           </div>
