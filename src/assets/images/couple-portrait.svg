@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#42080E"/>
+      <stop offset="50%" stop-color="#72131B"/>
+      <stop offset="100%" stop-color="#2A0508"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect x="24" y="24" width="752" height="552" rx="18" fill="none" stroke="#C89E44" stroke-width="2.5"/>
+  <rect x="36" y="36" width="728" height="528" rx="12" fill="none" stroke="#E6C778" stroke-width="1" stroke-dasharray="8 6" opacity="0.6"/>
+  <g transform="translate(400 260)" opacity="0.9">
+    <circle r="135" fill="#C89E44" opacity="0.12"/>
+    <circle r="110" fill="none" stroke="#E6C778" stroke-width="1.5"/>
+    <!-- Interlocking wedding garlands -->
+    <circle cx="-48" cy="0" r="62" fill="none" stroke="#F7D9DF" stroke-width="9" stroke-dasharray="6 4"/>
+    <circle cx="48" cy="0" r="62" fill="none" stroke="#E6C778" stroke-width="9" stroke-dasharray="6 4"/>
+    <text y="8" text-anchor="middle" fill="#FFFDF7" font-family="'Noto Serif Devanagari', serif" font-size="30" font-weight="700">मो × भो</text>
+  </g>
+  <g transform="translate(400 475)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
+    <text y="0" fill="#E6C778" font-size="26" font-weight="700">ऋतिका व प्रतिक — मंगल परिणय</text>
+    <text y="34" fill="#F7D9DF" font-size="16">वधू-वर छायाचित्र संग्रह (वास्तविक छायाचित्र येथे जोडावे)</text>
+  </g>
+</svg>

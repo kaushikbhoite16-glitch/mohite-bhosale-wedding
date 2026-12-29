@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDF0F2"/>
+      <stop offset="100%" stop-color="#FBF6EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <rect x="18" y="18" width="764" height="414" rx="16" fill="none" stroke="#C89E44" stroke-width="2"/>
+  <!-- Hills of Satara / Vardhangad silhouette -->
+  <path d="M20 320 Q150 230 280 290 T560 270 T780 310 L780 430 L20 430 Z" fill="#EBD7B7" opacity="0.55"/>
+  <!-- Royal Mangal Karyalay Building / Mandap Arch -->
+  <g transform="translate(400 220)">
+    <rect x="-170" y="-40" width="340" height="145" rx="8" fill="#FFFDF7" stroke="#946E22" stroke-width="2.5"/>
+    <path d="M-190 -40 L0 -105 L190 -40 Z" fill="#72131B" stroke="#C89E44" stroke-width="2.5"/>
+    <!-- Central Kalash spire -->
+    <circle cx="0" cy="-118" r="10" fill="#C89E44"/>
+    <path d="M0 -138 L-5 -125 L5 -125 Z" fill="#C89E44"/>
+    <!-- Entrance Arch -->
+    <path d="M-48 105 V25 C-48 -10 48 -10 48 25 V105 Z" fill="#5B0E14" stroke="#C89E44" stroke-width="2.5"/>
+    <!-- Side Arches -->
+    <path d="M-135 85 V28 C-135 5 -85 5 -85 28 V85 Z" fill="#F7D9DF" stroke="#946E22" stroke-width="1.5"/>
+    <path d="M85 85 V28 C85 5 135 5 135 28 V85 Z" fill="#F7D9DF" stroke="#946E22" stroke-width="1.5"/>
+    <!-- Toran -->
+    <path d="M-46 25 Q-23 44 0 25 Q23 44 46 25" fill="none" stroke="#E6C778" stroke-width="3"/>
+  </g>
+  <g transform="translate(400 385)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
+    <text y="0" fill="#5B0E14" font-size="24" font-weight="700">शिवरत्न मंगल कार्यालय</text>
+    <text y="28" fill="#946E22" font-size="15">एस.टी. डेपो शेजारी, तडवळे रोड, कोरेगाव, जि. सातारा</text>
+  </g>
+</svg>
