@@ -4,12 +4,13 @@ import { WEDDING_DATA } from '../data/weddingData';
 import ganpatiOriginal from '../assets/images/ganpati-original.png';
 import cornerFloralOriginal from '../assets/images/corner-floral-original.png';
 
-export default function OpeningGate({ isOpen, onOpen }) {
+export default function OpeningGate({ isOpen, onOpenStart, onOpen }) {
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpenClick = () => {
     if (isOpening) return;
     setIsOpening(true);
+    onOpenStart?.();
     setTimeout(() => {
       onOpen();
     }, 850);

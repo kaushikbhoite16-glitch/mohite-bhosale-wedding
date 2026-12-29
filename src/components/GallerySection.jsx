@@ -59,7 +59,9 @@ export default function GallerySection() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <p className="text-sm font-semibold text-kumkum">मंगल आठवणी</p>
+          <p className="text-sm font-semibold text-kumkum">
+            {WEDDING_DATA.gallerySubtitle}
+          </p>
           <h2 className="mt-1 text-3xl font-bold text-maroon-800 sm:text-4xl">
             छायाचित्र दालन
           </h2>
@@ -115,7 +117,7 @@ export default function GallerySection() {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.35 }}
                 onClick={() => openLightbox(idx)}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border-2 border-gold-400/70 bg-ivory-warm text-left shadow-card transition-transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-kumkum"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border-2 border-gold-400/75 bg-ivory-warm text-left shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold-500 hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-kumkum"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-cream">
                   <img

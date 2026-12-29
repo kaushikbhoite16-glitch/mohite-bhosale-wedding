@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#FBF6EA"/>
+  <rect x="22" y="22" width="756" height="556" rx="18" fill="#FFFDF7" stroke="#851A21" stroke-width="2"/>
+  <rect x="34" y="34" width="732" height="532" rx="12" fill="none" stroke="#C89E44" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <g transform="translate(400 245)">
+    <circle r="110" fill="#F7D9DF" opacity="0.4"/>
+    <!-- Traditional Marathi Nath & Gajra Motif -->
+    <circle cx="0" cy="0" r="68" fill="none" stroke="#C89E44" stroke-width="5"/>
+    <circle cx="-38" cy="48" r="10" fill="#A3242C"/>
+    <circle cx="38" cy="48" r="10" fill="#A3242C"/>
+    <circle cx="0" cy="68" r="12" fill="#FFFDF7" stroke="#C89E44" stroke-width="3"/>
+    <circle cx="0" cy="0" r="18" fill="#851A21" opacity="0.18"/>
+    <path d="M-24 0 Q0 -26 24 0 Q0 26 -24 0 Z" fill="#A3242C"/>
+    <circle cx="0" cy="0" r="5" fill="#FBF6EA"/>
+  </g>
+  <g transform="translate(400 460)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
+    <text y="0" fill="#5B0E14" font-size="25" font-weight="700">पारंपरिक नथ व शालू साज</text>
+    <text y="34" fill="#946E22" font-size="16">वधू छायाचित्र २ · /images/bride/ मध्ये वास्तविक छायाचित्र जोडा</text>
+  </g>
+</svg>

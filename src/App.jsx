@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { WEDDING_DATA } from './data/weddingData';
 import OpeningGate from './components/OpeningGate';
@@ -16,23 +16,90 @@ import PetalCanvas from './components/PetalCanvas';
 import MusicPlayer from './components/MusicPlayer';
 import CalendarModal from './components/CalendarModal';
 
+const MUSIC_PREF_KEY = 'mohite_bhosale_music_pref';
+
 export default function App() {
   const [isOpened, setIsOpened] = useState(false);
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [musicStatus, setMusicStatus] = useState(() => {
+    if (typeof window === 'undefined') return 'stopped';
+    return window.sessionStorage.getItem(MUSIC_PREF_KEY) === 'paused'
+      ? 'paused'
+      : 'stopped';
+  });
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const petalRef = useRef(null);
   const toastTimerRef = useRef(null);
+  const audioRef = useRef(null);
 
   const showToast = (msg) => {
     setToastMessage(msg);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(() => setToastMessage(''), 3200);
+    toastTimerRef.current = setTimeout(() => setToastMessage(''), 3500);
+  };
+
+  const playKudmayi = async (notifyIfMissing = false) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    try {
+      await audio.play();
+      setMusicStatus('playing');
+      window.sessionStorage.setItem(MUSIC_PREF_KEY, 'playing');
+    } catch {
+      setMusicStatus((prev) => (prev === 'playing' ? 'paused' : prev));
+      if (notifyIfMissing) {
+        showToast(WEDDING_DATA.music.missingFileToast);
+      }
+    }
+  };
+
+  const pauseKudmayi = () => {
+    const audio = audioRef.current;
+    if (audio && !audio.paused) {
+      audio.pause();
+    }
+    setMusicStatus('paused');
+    window.sessionStorage.setItem(MUSIC_PREF_KEY, 'paused');
+  };
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return undefined;
+
+    const handleEnded = () => {
+      if (!audio.loop) setMusicStatus('stopped');
+    };
+
+    const handleError = () => {
+      setMusicStatus((prev) => (prev === 'playing' ? 'stopped' : prev));
+    };
+
+    audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('error', handleError);
+    return () => {
+      audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('error', handleError);
+    };
+  }, []);
+
+  const handleOpenStart = () => {
+    const savedPref = window.sessionStorage.getItem(MUSIC_PREF_KEY);
+    if (savedPref !== 'paused') {
+      playKudmayi(false);
+    }
   };
 
   const handleInvitationOpen = () => {
     setIsOpened(true);
-    setIsMusicPlaying(true);
+  };
+
+  const handleToggleMusic = () => {
+    if (musicStatus === 'playing') {
+      pauseKudmayi();
+    } else {
+      playKudmayi(true);
+    }
   };
 
   const handleShowerAkshata = () => {
@@ -61,8 +128,20 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-ivory text-maroon-900">
+        {/* Single Persistent Audio Instance for "कुडमयी" */}
+        <audio
+          ref={audioRef}
+          src={WEDDING_DATA.music.src}
+          loop
+          preload="none"
+        />
+
         {/* Opening Animation Gate */}
-        <OpeningGate isOpen={isOpened} onOpen={handleInvitationOpen} />
+        <OpeningGate
+          isOpen={isOpened}
+          onOpenStart={handleOpenStart}
+          onOpen={handleInvitationOpen}
+        />
 
         {/* Gentle Falling Flower Petals */}
         <PetalCanvas ref={petalRef} active={isOpened} />
@@ -84,12 +163,9 @@ export default function App() {
 
         <ClosingSection onCopyLink={handleCopyLink} />
 
-        {/* Background Music Toggle (starts only after user interaction) */}
+        {/* Floating Kudmayi Music Player */}
         {isOpened && (
-          <MusicPlayer
-            isPlaying={isMusicPlaying}
-            onToggle={() => setIsMusicPlaying((prev) => !prev)}
-          />
+          <MusicPlayer status={musicStatus} onToggle={handleToggleMusic} />
         )}
 
         {/* Calendar Sheet Modal */}
@@ -104,7 +180,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-gold-400 bg-maroon-900 px-5 py-2.5 text-center text-xs font-semibold text-ivory shadow-xl sm:bottom-8 sm:text-sm"
+            className="fixed bottom-32 left-1/2 z-50 -translate-x-1/2 rounded-full border border-gold-400 bg-maroon-900 px-5 py-2.5 text-center text-xs font-semibold text-ivory shadow-xl sm:bottom-8 sm:text-sm"
           >
             {toastMessage}
           </div>

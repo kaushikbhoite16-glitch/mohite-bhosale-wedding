@@ -8,9 +8,6 @@
 import coupleHeroImg from '../assets/images/couple-hero.svg';
 import bridePortraitImg from '../assets/images/bride-portrait.svg';
 import groomPortraitImg from '../assets/images/groom-portrait.svg';
-import couplePortraitImg from '../assets/images/couple-portrait.svg';
-import familyPortraitImg from '../assets/images/family-portrait.svg';
-import ceremonyImg from '../assets/images/ceremony-mandap.svg';
 import venueImg from '../assets/images/venue-mandap.svg';
 
 export const WEDDING_DATA = {
@@ -299,14 +296,15 @@ export const WEDDING_DATA = {
     ],
   },
 
-  // छायाचित्र दालन — वास्तविक छायाचित्रे उपलब्ध झाल्यावर src/assets/images मधील फाइल्स सहज बदलता येतील
+  // छायाचित्र दालन — केवळ वधू, वर आणि वधू-वरांची एकत्रित छायाचित्रे
+  // वास्तविक छायाचित्रे (JPG/JPEG/PNG/WEBP) public/images/bride, groom, couple मध्ये ठेवून खालील यादीत पथ जोडावेत
+  gallerySubtitle: 'वधू-वरांच्या सुंदर आठवणी',
+
   galleryCategories: [
     { id: 'all', label: 'सर्व छायाचित्रे' },
     { id: 'bride', label: 'वधूची छायाचित्रे' },
     { id: 'groom', label: 'वराची छायाचित्रे' },
-    { id: 'couple', label: 'वधू-वरांची छायाचित्रे' },
-    { id: 'family', label: 'कुटुंबाची छायाचित्रे' },
-    { id: 'ceremony', label: 'विवाह सोहळ्याची छायाचित्रे' },
+    { id: 'couple', label: 'वधू-वरांची एकत्रित छायाचित्रे' },
   ],
 
   galleryPhotos: [
@@ -315,8 +313,17 @@ export const WEDDING_DATA = {
       category: 'bride',
       categoryLabel: 'वधूची छायाचित्रे',
       title: 'चि. सौ. कां. ऋतिका (सेजल)',
-      caption: 'पारंपरिक शालू व नथीचा साज — (येथे वधूचे वास्तविक छायाचित्र लावता येईल)',
-      src: bridePortraitImg,
+      caption: 'सौंदर्य आणि पारंपरिक मराठी साज — वधू छायाचित्र',
+      src: '/images/bride/bride-1.svg',
+      isPlaceholder: true,
+    },
+    {
+      id: 'bride-2',
+      category: 'bride',
+      categoryLabel: 'वधूची छायाचित्रे',
+      title: 'पारंपरिक नथ व शालू साज',
+      caption: 'मंगल क्षणांची गोड आठवण — वधू छायाचित्र',
+      src: '/images/bride/bride-2.svg',
       isPlaceholder: true,
     },
     {
@@ -324,47 +331,47 @@ export const WEDDING_DATA = {
       category: 'groom',
       categoryLabel: 'वराची छायाचित्रे',
       title: 'चि. प्रतिक (तानाजी)',
-      caption: 'मराठमोळा फेटा व राजेशाही पोशाख — (येथे वराचे वास्तविक छायाचित्र लावता येईल)',
-      src: groomPortraitImg,
+      caption: 'मंगलमय व्यक्तिमत्त्व आणि रुबाब — वर छायाचित्र',
+      src: '/images/groom/groom-1.svg',
+      isPlaceholder: true,
+    },
+    {
+      id: 'groom-2',
+      category: 'groom',
+      categoryLabel: 'वराची छायाचित्रे',
+      title: 'मराठमोळा फेटा व राजेशाही थाट',
+      caption: 'सुवर्ण स्मृती — वर छायाचित्र',
+      src: '/images/groom/groom-2.svg',
       isPlaceholder: true,
     },
     {
       id: 'couple-1',
       category: 'couple',
-      categoryLabel: 'वधू-वरांची छायाचित्रे',
+      categoryLabel: 'वधू-वरांची एकत्रित छायाचित्रे',
       title: 'ऋतिका व प्रतिक — मंगल बंधन',
-      caption: 'दोन्ही मनांचा सुंदर प्रवास — (येथे वधू-वरांचे वास्तविक छायाचित्र लावता येईल)',
-      src: couplePortraitImg,
+      caption: 'दोन्ही मनांचा सुंदर प्रवास — वधू-वर एकत्रित छायाचित्र',
+      src: '/images/couple/couple-1.svg',
       isPlaceholder: true,
     },
     {
       id: 'couple-2',
       category: 'couple',
-      categoryLabel: 'वधू-वरांची छायाचित्रे',
+      categoryLabel: 'वधू-वरांची एकत्रित छायाचित्रे',
       title: 'शुभमंगल स्मृती',
-      caption: 'मुंडावळ्या आणि वरमाला — (येथे वधू-वरांचे दुसरे छायाचित्र लावता येईल)',
-      src: coupleHeroImg,
-      isPlaceholder: true,
-    },
-    {
-      id: 'family-1',
-      category: 'family',
-      categoryLabel: 'कुटुंबाची छायाचित्रे',
-      title: 'मोहिते व भोसले परिवार',
-      caption: 'मायेची माणसे आणि स्नेहबंध — (येथे परिवाराचे वास्तविक छायाचित्र लावता येईल)',
-      src: familyPortraitImg,
-      isPlaceholder: true,
-    },
-    {
-      id: 'ceremony-1',
-      category: 'ceremony',
-      categoryLabel: 'विवाह सोहळ्याची छायाचित्रे',
-      title: 'विवाह मंडप व सप्तपदी',
-      caption: 'साखरपान, हळदी व शुभविवाह सोहळा — (येथे सोहळ्याचे वास्तविक छायाचित्र लावता येईल)',
-      src: ceremonyImg,
+      caption: 'सप्तरंगी स्नेहाचे बंधन — वधू-वर एकत्रित छायाचित्र',
+      src: '/images/couple/couple-2.svg',
       isPlaceholder: true,
     },
   ],
+
+  music: {
+    songTitle: 'कुडमयी',
+    src: '/music/kudmayi.mp3',
+    statusStopped: 'पार्श्वसंगीत सुरू करा',
+    statusPlaying: 'पार्श्वसंगीत सुरू आहे',
+    statusPaused: 'पार्श्वसंगीत थांबवले आहे',
+    missingFileToast: 'पार्श्वसंगीतासाठी कृपया public/music/kudmayi.mp3 फाइल ठेवा.',
+  },
 
   closing: {
     title: 'मोहिते × भोसले',
