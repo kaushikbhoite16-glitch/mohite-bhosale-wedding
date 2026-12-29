@@ -44,6 +44,7 @@ export default {
       },
       fontFamily: {
         marathi: ['"Noto Serif Devanagari"', '"Tiro Devanagari Marathi"', 'serif'],
+        marathiSans: ['"Noto Sans Devanagari"', '"Noto Serif Devanagari"', 'sans-serif'],
         calligraphy: ['"Amita"', '"Noto Serif Devanagari"', 'serif'],
       },
       backgroundImage: {
