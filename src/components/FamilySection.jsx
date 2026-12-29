@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HeartHandshake, Phone, Users } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
-import { CornerFloral, GoldDivider } from './TraditionalMotifs';
+import { GoldDivider } from './TraditionalMotifs';
 
 function FamilyGroupCard({ title, subtitle, children, className = '' }) {
   return (
@@ -119,40 +119,14 @@ export default function FamilySection() {
           </FamilyGroupCard>
         </div>
 
-        {/* ३. संयोजक, मानाच्या कुरवळ्या, व्यवस्थापक (पृष्ठ २) */}
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        {/* ३. संयोजक (पृष्ठ २) */}
+        <div className="mt-6">
           <FamilyGroupCard title="संयोजक" subtitle="पृष्ठ २">
-            <ul className="space-y-2 text-center text-sm font-medium text-maroon-800 sm:text-base">
+            <ul className="grid grid-cols-1 gap-2.5 text-center text-sm font-medium text-maroon-800 sm:grid-cols-3 sm:text-base">
               {family.sanyojak.map((name) => (
                 <li
                   key={name}
-                  className="rounded-lg border border-gold-200 bg-ivory px-3 py-2"
-                >
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </FamilyGroupCard>
-
-          <FamilyGroupCard title="मानाच्या कुरवळ्या" subtitle="पृष्ठ २">
-            <div className="grid grid-cols-2 gap-2 text-center text-sm font-semibold text-kumkum sm:text-base">
-              {family.kurwalya.map((name) => (
-                <div
-                  key={name}
-                  className="rounded-lg border border-blush-soft bg-blush-light/60 px-3 py-2.5"
-                >
-                  {name}
-                </div>
-              ))}
-            </div>
-          </FamilyGroupCard>
-
-          <FamilyGroupCard title="व्यवस्थापक" subtitle="पृष्ठ २">
-            <ul className="space-y-2 text-center text-sm font-medium text-maroon-800 sm:text-base">
-              {family.vyavasthapak.map((name) => (
-                <li
-                  key={name}
-                  className="rounded-lg border border-gold-200 bg-ivory px-3 py-2"
+                  className="rounded-lg border border-gold-200 bg-ivory px-3 py-2.5"
                 >
                   {name}
                 </li>
@@ -161,23 +135,7 @@ export default function FamilySection() {
           </FamilyGroupCard>
         </div>
 
-        {/* ४. छोटे निमंत्रक (पृष्ठ २) */}
-        <div className="mt-6">
-          <FamilyGroupCard title="छोटे निमंत्रक" subtitle="पृष्ठ २ — आमचे चिमुकले निमंत्रक">
-            <div className="flex flex-wrap justify-center gap-2">
-              {family.chhoteNimantrak.map((name) => (
-                <span
-                  key={name}
-                  className="rounded-full border border-gold-300 bg-blush-light/55 px-3.5 py-1.5 text-xs font-semibold text-maroon-800 sm:text-sm"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </FamilyGroupCard>
-        </div>
-
-        {/* ५. आपले स्नेहांकित (पृष्ठ ३) */}
+        {/* ४. आपले स्नेहांकित (पृष्ठ ३) */}
         <div className="mt-6">
           <FamilyGroupCard title="आपले स्नेहांकित" subtitle="पृष्ठ ३">
             <div className="text-center">
@@ -197,60 +155,6 @@ export default function FamilySection() {
             </ul>
           </FamilyGroupCard>
         </div>
-
-        {/* ६. वरील विनंतीस मान देऊन अगत्य येण्याचे करावे हि विनंती (पृष्ठ ३ — दोन्ही स्तंभ) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.6 }}
-          className="relative mt-6 overflow-hidden rounded-3xl border-2 border-gold-500/75 bg-ivory-warm p-6 shadow-card sm:p-8"
-        >
-          <CornerFloral className="pointer-events-none absolute left-1 top-1 h-12 w-12 opacity-60" />
-          <CornerFloral className="pointer-events-none absolute right-1 top-1 h-12 w-12 rotate-90 opacity-60" />
-
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-blush-light px-4 py-1 text-xs font-bold text-kumkum">
-              <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-              <span>सस्नेह आग्रह — पृष्ठ ३</span>
-            </div>
-            <h3 className="mt-2 text-xl font-bold text-maroon-800 sm:text-2xl">
-              वरील विनंतीस मान देऊन अगत्य येण्याचे करावे ही विनंती
-            </h3>
-            <GoldDivider className="my-3 h-6 w-52" />
-          </div>
-
-          <div className="mt-4 grid gap-4 md:grid-cols-2 md:gap-8">
-            <ul className="space-y-2">
-              {family.agrahacheNimantranLeft.map((entry) => (
-                <li
-                  key={entry.name}
-                  className="flex items-start gap-2 rounded-lg border border-gold-200/80 bg-ivory px-3.5 py-2 text-sm font-medium text-maroon-900 sm:text-base"
-                >
-                  <Users className="mt-1 h-4 w-4 shrink-0 text-kumkum" aria-hidden="true" />
-                  <span>{entry.name}</span>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="space-y-2">
-              {family.agrahacheNimantranRight.map((entry) => (
-                <li
-                  key={entry.name}
-                  className="flex items-start gap-2 rounded-lg border border-gold-200/80 bg-ivory px-3.5 py-2 text-sm font-medium text-maroon-900 sm:text-base"
-                >
-                  <Users className="mt-1 h-4 w-4 shrink-0 text-kumkum" aria-hidden="true" />
-                  <div>
-                    <p>{entry.name}</p>
-                    {entry.note && (
-                      <p className="text-xs font-semibold text-gold-900">{entry.note}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
