@@ -116,20 +116,32 @@ export default function HeroSection() {
             transition={{ duration: 0.75, delay: 0.18 }}
             className="relative mx-auto w-full max-w-sm lg:col-span-5"
           >
-            <div className="pointer-events-none absolute -bottom-2 -left-5 z-20 hidden sm:block">
-              <BrassDiya className="h-18 w-12" />
+            <div className="pointer-events-none absolute -bottom-2 -left-4 z-20 hidden sm:block">
+              <BrassDiya className="h-14 w-14" />
             </div>
-            <div className="pointer-events-none absolute -bottom-2 -right-5 z-20 hidden sm:block">
-              <BrassDiya className="h-18 w-12" />
+            <div className="pointer-events-none absolute -bottom-2 -right-4 z-20 hidden sm:block">
+              <BrassDiya className="h-14 w-14" />
             </div>
 
             <div className="relative rounded-t-full rounded-b-3xl border border-gold-500/85 bg-gradient-to-b from-maroon-800 to-maroon-950 p-2.5 shadow-card">
-              <div className="overflow-hidden rounded-t-full rounded-b-2xl border border-gold-300/60">
+              <div className="relative overflow-hidden rounded-t-full rounded-b-2xl border border-gold-300/60">
                 <img
                   src={WEDDING_DATA.hero.image}
                   alt={WEDDING_DATA.hero.imageAlt}
                   className="aspect-[4/5] w-full object-cover"
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#260408]/90 via-[#260408]/20 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 px-4 pb-5 pt-10 text-center">
+                  <p className="font-marathi text-base font-bold text-[#EDE0BA] sm:text-lg">
+                    {WEDDING_DATA.bride.shortName} व {WEDDING_DATA.groom.shortName}
+                  </p>
+                  <p className="mt-0.5 font-marathiSans text-xs text-[#EED7DA]/90">
+                    {WEDDING_DATA.dateAndTime.fullDate}
+                  </p>
+                </div>
               </div>
             </div>
           </motion.div>

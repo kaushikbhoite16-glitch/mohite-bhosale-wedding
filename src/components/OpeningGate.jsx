@@ -2,19 +2,29 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WEDDING_DATA } from '../data/weddingData';
 import GanpatiFrame from './GanpatiFrame';
-import cornerFloralOriginal from '../assets/images/corner-floral-original.png';
+import flowerGarlandsImg from '../assets/photos/flower-garlands-real.jpg';
 
+/**
+ * शाही पारंपरिक विवाह लिफाफा (3D Envelope Flap Opening Transition)
+ * PDF नक्कल न करता आकर्षक आणि वास्तववादी लिफाफा आवरण व उघडण्याची प्रक्रिया
+ */
 export default function OpeningGate({ isOpen, onOpenStart, onOpen }) {
-  const [isOpening, setIsOpening] = useState(false);
+  const [stage, setStage] = useState('sealed'); // 'sealed' | 'flap-open' | 'letter-rise'
 
   const handleOpenClick = () => {
-    if (isOpening) return;
-    setIsOpening(true);
+    if (stage !== 'sealed') return;
     onOpenStart?.();
+    setStage('flap-open');
+    setTimeout(() => {
+      setStage('letter-rise');
+    }, 380);
     setTimeout(() => {
       onOpen();
-    }, 800);
+    }, 1050);
   };
+
+  const isFlapOpen = stage === 'flap-open' || stage === 'letter-rise';
+  const isLetterRising = stage === 'letter-rise';
 
   return (
     <AnimatePresence>
@@ -26,163 +36,152 @@ export default function OpeningGate({ isOpen, onOpenStart, onOpen }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 overflow-y-auto bg-[radial-gradient(circle_at_50%_20%,#540E15_0%,#39070D_62%,#240407_100%)] px-3 py-4 sm:flex sm:items-center sm:justify-center sm:px-6 sm:py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[radial-gradient(circle_at_50%_18%,#540E15_0%,#39070D_62%,#220306_100%)] px-3 py-6 sm:px-6"
         >
-          {/* Parting Royal Burgundy Panels on Open */}
-          <motion.div
+          {/* Subtle top floral garland photography ribbon */}
+          <div
             aria-hidden="true"
-            animate={isOpening ? { x: '-100%' } : { x: 0 }}
-            transition={{ duration: 0.78, ease: [0.7, 0, 0.2, 1] }}
-            className="pointer-events-none fixed inset-y-0 left-0 z-10 w-1/2 border-r border-[#B89347]/20 bg-[#3D080E]/50"
-          />
-          <motion.div
-            aria-hidden="true"
-            animate={isOpening ? { x: '100%' } : { x: 0 }}
-            transition={{ duration: 0.78, ease: [0.7, 0, 0.2, 1] }}
-            className="pointer-events-none fixed inset-y-0 right-0 z-10 w-1/2 border-l border-[#B89347]/20 bg-[#3D080E]/50"
-          />
+            className="pointer-events-none fixed inset-x-0 top-0 h-12 overflow-hidden border-b border-[#B89347]/50 opacity-85 sm:h-14"
+          >
+            <div
+              className="h-full w-full bg-repeat-x bg-center"
+              style={{
+                backgroundImage: `url(${flowerGarlandsImg})`,
+                backgroundSize: 'auto 180%',
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#260408]/35 to-[#39070D]/45" />
+          </div>
 
-          {/* Luxury Ivory Stationery Card */}
+          {/* 3D Royal Wedding Envelope Container */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={
-              isOpening
-                ? { scale: 1.02, opacity: 0, y: -12 }
-                : { scale: 1, opacity: 1, y: 0 }
+              isLetterRising
+                ? { opacity: 0, y: -24, scale: 1.03 }
+                : { opacity: 1, y: 0, scale: 1 }
             }
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 mx-auto my-auto w-full max-w-2xl"
+            style={{ perspective: '1200px' }}
+            className="relative z-20 my-auto w-full max-w-xl"
           >
-            {/* Outer Archival Ivory Surface with Controlled Specular Rim */}
-            <div className="relative rounded-xl border border-[#B89347]/80 bg-[#FFFDF8] p-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.22),0_28px_64px_-16px_rgba(12,1,3,0.72),inset_0_1px_0_rgba(255,255,255,0.9)] sm:p-3.5">
-              {/* Inner Hairline Maroon & Champagne Gold Border */}
-              <div className="relative rounded-lg border border-[#6B141D]/55 bg-gradient-to-b from-[#FFFDF8] via-[#FAF5E8]/85 to-[#FFFDF8] px-4 pb-6 pt-5 sm:px-10 sm:pb-8 sm:pt-7">
-                {/* Original PDF Corner Floral Motifs (Subtle Opacity) */}
-                <img
-                  src={cornerFloralOriginal}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-2 top-2 h-11 w-11 object-contain opacity-75 sm:left-3 sm:top-3 sm:h-14 sm:w-14"
-                />
-                <img
-                  src={cornerFloralOriginal}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-2 top-2 h-11 w-11 -scale-x-100 object-contain opacity-75 sm:right-3 sm:top-3 sm:h-14 sm:w-14"
-                />
-                <img
-                  src={cornerFloralOriginal}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2 left-2 h-11 w-11 -scale-y-100 object-contain opacity-75 sm:bottom-3 sm:left-3 sm:h-14 sm:w-14"
-                />
-                <img
-                  src={cornerFloralOriginal}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2 right-2 h-11 w-11 -scale-x-100 -scale-y-100 object-contain opacity-75 sm:bottom-3 sm:right-3 sm:h-14 sm:w-14"
-                />
+            {/* Inner Invitation Card Sliding Up Out of Envelope */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ y: 0, opacity: 0 }}
+              animate={
+                isLetterRising
+                  ? { y: -72, opacity: 1 }
+                  : isFlapOpen
+                    ? { y: -18, opacity: 0.95 }
+                    : { y: 0, opacity: 0 }
+              }
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-x-4 top-3 z-10 rounded-t-xl border border-[#B89347] bg-[#FFFDF8] px-6 py-8 text-center shadow-2xl"
+            >
+              <p className="font-marathi text-sm font-bold text-[#73161D]">
+                {WEDDING_DATA.invocations[0]}
+              </p>
+              <p className="mt-1 font-marathi text-lg font-bold text-[#540E15]">
+                {WEDDING_DATA.meta.coupleHashtag} · {WEDDING_DATA.meta.subtitle}
+              </p>
+            </motion.div>
 
-                <div className="relative flex flex-col items-center text-center">
-                  {/* 1. Primary Auspicious Heading + Original PDF Invocations */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.08 }}
-                    className="px-8 sm:px-12"
-                  >
-                    <p className="font-marathi text-sm font-bold tracking-wide text-[#73161D] sm:text-base">
-                      {WEDDING_DATA.opening.invocations[0]}
-                    </p>
-                    <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 font-marathiSans text-[11px] font-medium text-[#6B141D]/85 sm:text-xs">
-                      {WEDDING_DATA.opening.invocations.slice(1).map((inv) => (
-                        <span key={inv}>{inv}</span>
-                      ))}
-                    </div>
-                  </motion.div>
+            {/* Main Envelope Body */}
+            <div className="relative overflow-hidden rounded-2xl border border-[#B89347]/80 bg-gradient-to-b from-[#FFFDF8] via-[#FAF5E8] to-[#EFE4CE] shadow-[0_28px_70px_-14px_rgba(12,1,3,0.78),inset_0_1px_0_rgba(255,255,255,0.95)]">
+              {/* Realistic Top Triangular Envelope Flap (3D Flip) */}
+              <motion.div
+                aria-hidden="true"
+                initial={{ rotateX: 0 }}
+                animate={isFlapOpen ? { rotateX: -170 } : { rotateX: 0 }}
+                transition={{ duration: 0.65, ease: [0.4, 0, 0.2, 1] }}
+                style={{
+                  transformOrigin: 'top center',
+                  transformStyle: 'preserve-3d',
+                  clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
+                }}
+                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 bg-gradient-to-b from-[#F3EAD7] via-[#FAF5E8] to-[#E9DBC0] shadow-md sm:h-32"
+              >
+                <svg
+                  viewBox="0 0 400 100"
+                  preserveAspectRatio="none"
+                  className="h-full w-full"
+                >
+                  <path
+                    d="M0 0 L200 98 L400 0"
+                    fill="none"
+                    stroke="#B89347"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </motion.div>
 
-                  {/* 2. Exact Uploaded Ganpati Bappa Photograph */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.75, delay: 0.16 }}
-                    className="mt-4"
-                  >
-                    <GanpatiFrame sizeClass="w-36 sm:w-44" />
-                  </motion.div>
+              {/* Envelope Side & Bottom Pocket Folds (Subtle Tactile Depth) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#E6D6B8]/40 to-transparent"
+              />
 
-                  {/* 3–8. Main Heading, Couple, Date, Time, Venue & Original PDF Wording */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.65, delay: 0.24 }}
-                    className="mt-4 flex w-full flex-col items-center"
-                  >
-                    <h1
-                      id="opening-invitation-title"
-                      className="font-marathi text-2xl font-bold tracking-wide text-[#540E15] sm:text-[2.1rem]"
-                    >
-                      {WEDDING_DATA.opening.title}
-                    </h1>
+              {/* Front Cover Content (Clean, Prestigious, Uncluttered) */}
+              <div className="relative z-30 flex flex-col items-center px-5 pb-8 pt-7 text-center sm:px-10 sm:pb-10 sm:pt-9">
+                {/* 1. Primary Auspicious Blessing */}
+                <p className="font-marathi text-xs font-bold tracking-widest text-[#73161D] sm:text-sm">
+                  {WEDDING_DATA.invocations[0]}
+                </p>
 
-                    {/* Refined Hairline Antique-Gold Filigree Divider */}
-                    <div
-                      aria-hidden="true"
-                      className="my-2.5 flex w-full max-w-[260px] items-center justify-center gap-2.5"
-                    >
-                      <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#B89347]" />
-                      <span className="h-1.5 w-1.5 rotate-45 border border-[#B89347] bg-[#8E1F27]" />
-                      <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#B89347]" />
-                    </div>
-
-                    {/* Bride & Groom */}
-                    <div className="space-y-0.5 font-marathi text-[#3D080E]">
-                      <p className="text-xl font-bold sm:text-2xl">
-                        {WEDDING_DATA.opening.brideName}
-                      </p>
-                      <p className="text-xs font-semibold text-[#8E1F27] sm:text-sm">
-                        आणि
-                      </p>
-                      <p className="text-xl font-bold sm:text-2xl">
-                        {WEDDING_DATA.opening.groomName}
-                      </p>
-                    </div>
-
-                    {/* Date, Time & Venue Strip */}
-                    <div className="mt-3.5 w-full max-w-md rounded-lg border border-[#B89347]/45 bg-[#FAF5E8]/85 px-4 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
-                      <p className="font-marathi text-sm font-bold text-[#540E15] sm:text-base">
-                        {WEDDING_DATA.opening.dateLine}
-                      </p>
-                      <p className="mt-0.5 font-marathi text-sm font-semibold text-[#8E1F27] sm:text-base">
-                        शुभमुहूर्त : {WEDDING_DATA.opening.timeLine}
-                      </p>
-                      <p className="mt-1 font-marathiSans text-[11px] font-medium leading-relaxed text-[#540E15]/90 sm:text-xs">
-                        {WEDDING_DATA.opening.venueLine}
-                      </p>
-                    </div>
-
-                    {/* Original PDF Invitation Wording */}
-                    <div className="mt-3.5 max-w-lg space-y-2 px-2 font-marathi text-xs leading-relaxed text-[#3D080E] sm:px-4 sm:text-sm">
-                      <p className="font-semibold">
-                        {WEDDING_DATA.opening.inviteRequest}
-                      </p>
-                      <p className="text-[#540E15]">
-                        {WEDDING_DATA.opening.emotionalMessage}
-                      </p>
-                    </div>
-
-                    {/* 9. Refined Open Invitation Button */}
-                    <motion.button
-                      type="button"
-                      onClick={handleOpenClick}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="mt-5 inline-flex items-center justify-center rounded-full border border-[#CEAE68]/80 bg-gradient-to-b from-[#6B141D] to-[#4A0B11] px-8 py-3 font-marathiSans text-sm font-bold tracking-wide text-[#FFFDF8] shadow-[0_6px_18px_-6px_rgba(38,4,8,0.55),inset_0_1px_0_rgba(222,197,139,0.28)] transition-all hover:from-[#7D1924] hover:to-[#540E15] focus:outline-none focus:ring-2 focus:ring-[#B89347] focus:ring-offset-2 sm:text-base"
-                    >
-                      {WEDDING_DATA.opening.buttonText}
-                    </motion.button>
-                  </motion.div>
+                {/* 2. Exact Uploaded Ganpati Bappa Photograph */}
+                <div className="mt-4">
+                  <GanpatiFrame sizeClass="w-36 sm:w-44" />
                 </div>
+
+                {/* 3. Grand Envelope Title */}
+                <p className="mt-5 font-marathi text-xs font-semibold tracking-wider text-[#8E6B27] sm:text-sm">
+                  सस्नेह निमंत्रण
+                </p>
+                <h1
+                  id="opening-invitation-title"
+                  className="mt-1 font-marathi text-2xl font-bold tracking-wide text-[#540E15] sm:text-4xl"
+                >
+                  मोहिते भोसले शुभविवाह
+                </h1>
+
+                {/* Subtle Hairline Divider */}
+                <div
+                  aria-hidden="true"
+                  className="my-3 flex w-full max-w-[220px] items-center justify-center gap-2.5"
+                >
+                  <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#B89347]" />
+                  <span className="h-1.5 w-1.5 rotate-45 border border-[#B89347] bg-[#8E1F27]" />
+                  <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#B89347]" />
+                </div>
+
+                {/* 4 & 5. Couple Names */}
+                <p className="font-marathi text-lg font-bold text-[#3D080E] sm:text-2xl">
+                  {WEDDING_DATA.bride.shortName}{' '}
+                  <span className="text-sm font-semibold text-[#8E1F27] sm:text-base">
+                    आणि
+                  </span>{' '}
+                  {WEDDING_DATA.groom.shortName}
+                </p>
+
+                {/* 6, 7 & 8. Clean Wedding Date, Time & Place Line */}
+                <p className="mt-2 font-marathiSans text-xs font-medium text-[#540E15]/90 sm:text-sm">
+                  {WEDDING_DATA.dateAndTime.fullDate} · {WEDDING_DATA.dateAndTime.muhuratShort}
+                </p>
+                <p className="mt-0.5 font-marathiSans text-[11px] text-[#75561C] sm:text-xs">
+                  {WEDDING_DATA.venue.name}, कोरेगाव, जि. सातारा
+                </p>
+
+                {/* 9. Wax-Seal Inspired Envelope Open Button */}
+                <motion.button
+                  type="button"
+                  onClick={handleOpenClick}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#DEC58B] bg-gradient-to-b from-[#6B141D] to-[#46090F] px-8 py-3.5 font-marathiSans text-sm font-bold tracking-wide text-[#FFFDF8] shadow-[0_10px_26px_-8px_rgba(38,4,8,0.65),inset_0_1px_0_rgba(222,197,139,0.3)] transition-all hover:from-[#7D1924] hover:to-[#540E15] focus:outline-none focus:ring-2 focus:ring-[#B89347] focus:ring-offset-2 sm:text-base"
+                >
+                  <span>{WEDDING_DATA.opening.buttonText}</span>
+                </motion.button>
               </div>
             </div>
           </motion.div>

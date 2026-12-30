@@ -5,10 +5,10 @@
  * भविष्यात कोणतेही नाव, वेळ किंवा छायाचित्र बदलण्यासाठी फक्त ही फाइल संपादित करावी.
  */
 
-import coupleHeroImg from '../assets/images/couple-hero.svg';
-import bridePortraitImg from '../assets/images/bride-portrait.svg';
-import groomPortraitImg from '../assets/images/groom-portrait.svg';
-import venueImg from '../assets/images/venue-mandap.svg';
+import heroFlowersImg from '../assets/photos/flower-garlands-real.jpg';
+import brideHaldiKunkuImg from '../assets/photos/haldi-kunku-real.jpg';
+import groomKalashPujaImg from '../assets/photos/kalash-puja-real.jpg';
+import venueGarlandsImg from '../assets/photos/marigold-garland-real.jpg';
 
 export const WEDDING_DATA = {
   meta: {
@@ -51,8 +51,8 @@ export const WEDDING_DATA = {
   salutation: 'स.न.वि.वि. श्री कृपेकरून आमचे येथे...',
 
   hero: {
-    image: coupleHeroImg,
-    imageAlt: 'मोहिते × भोसले शुभविवाह — वधू-वर प्रातिनिधिक मंगल चित्र',
+    image: heroFlowersImg,
+    imageAlt: 'ताज्या झेंडू, गुलाब व आंब्याच्या पानांची पारंपरिक विवाह सजावट',
     welcomeLine: 'मोहिते व भोसले परिवारातर्फे आपल्या स्नेहपूर्ण उपस्थितीचे हार्दिक स्वागत',
     scrollHint: 'खाली पहा',
   },
@@ -66,8 +66,8 @@ export const WEDDING_DATA = {
     grandparents: 'श्रीमती राधिका व कै. विठ्ठल पांडुरंग मोहिते यांची नात',
     parents: 'सौ. लक्ष्मी व श्री. अर्जुन विठ्ठल मोहिते यांची ज्येष्ठ कन्या',
     residence: 'रा. वर्धनगड, ता. खटाव, जि. सातारा.',
-    image: bridePortraitImg,
-    imageAlt: 'चि. सौ. कां. ऋतिका (सेजल) — वधू छायाचित्र चौकट',
+    image: brideHaldiKunkuImg,
+    imageAlt: 'पारंपरिक हळदी-कुंकू व सुवासिनी सौभाग्य प्रतीक',
   },
 
   groom: {
@@ -79,8 +79,8 @@ export const WEDDING_DATA = {
     grandparents: 'श्रीमती मालन व कै. आत्माराम जिजाबा भोसले यांचे नातू',
     parents: 'सौ. जयवंती व श्री. सुखदेव आत्माराम भोसले यांचे ज्येष्ठ चिरंजीव',
     residence: 'रा. वेळू, ता. कोरेगाव, जि. सातारा.',
-    image: groomPortraitImg,
-    imageAlt: 'चि. प्रतिक (तानाजी) — वर छायाचित्र चौकट',
+    image: groomKalashPujaImg,
+    imageAlt: 'पारंपरिक मंगल कलश, दिवा व फुलांची पूजा सजावट',
   },
 
   dateAndTime: {
@@ -158,8 +158,8 @@ export const WEDDING_DATA = {
     ],
     fullAddress:
       'शिवरत्न मंगल कार्यालय, एस.टी. डेपो शेजारी, तडवळे रोड, कोरेगाव, ता. कोरेगाव, जि. सातारा - ४१५५०१.',
-    image: venueImg,
-    imageAlt: 'शिवरत्न मंगल कार्यालय — पारंपरिक विवाह मंडप व स्थळ चित्र',
+    image: venueGarlandsImg,
+    imageAlt: 'शिवरत्न मंगल कार्यालय — ताज्या झेंडूच्या माळा व पारंपरिक विवाह सजावट',
     googleMapsPlaceUrl:
       'https://www.google.com/maps/search/?api=1&query=Shivratna+Mangal+Karyalay+Tadwale+Road+Koregaon+Satara',
     googleMapsDirectionsUrl:
