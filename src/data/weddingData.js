@@ -240,10 +240,10 @@ export const WEDDING_DATA = {
   galleryPhotos: [],
 
   music: {
-    songTitle: 'कुडमयी',
-    youtubeVideoId: '3qpxJEp4Ec4', // अधिकृत Saregama Music – Kudmayi (Film Version)
-    fallbackVideoId: 'Ar6rcB6hVwo', // अधिकृत Saregama Music – Kudmayi (Sachet Tandon)
-    officialWatchUrl: 'https://www.youtube.com/watch?v=3qpxJEp4Ec4',
+    songTitle: 'मंगल रंग',
+    youtubeVideoId: 'Wm4KBCU7AXs', // अधिकृत T-Series – Ramayana: Mangal Rang (Audio)
+    fallbackVideoId: 'z_e1d5_VVfw', // अधिकृत T-Series – Ramayana: Mangal Rang (Song)
+    officialWatchUrl: 'https://www.youtube.com/watch?v=Wm4KBCU7AXs',
     statusReady: 'पार्श्वसंगीत सुरू करा',
     statusPlaying: 'पार्श्वसंगीत सुरू आहे',
     statusPaused: 'पार्श्वसंगीत थांबवले आहे',

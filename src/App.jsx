@@ -284,7 +284,7 @@ export default function App() {
 
         <ClosingSection onCopyLink={handleCopyLink} />
 
-        {/* Floating Kudmayi Music Player (displayed immediately even if autoplay is blocked) */}
+        {/* Floating Mangal Rang Music Player (displayed immediately even if autoplay is blocked) */}
         <MusicPlayer
           status={musicStatus}
           isOpeningOpen={!isOpened}

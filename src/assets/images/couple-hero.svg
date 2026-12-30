@@ -1,69 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#5B0E14"/>
-      <stop offset="50%" stop-color="#72131B"/>
-      <stop offset="100%" stop-color="#3B060B"/>
+    <linearGradient id="bg-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A0B11"/>
+      <stop offset="55%" stop-color="#5E1018"/>
+      <stop offset="100%" stop-color="#2E0509"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8A651D"/>
-      <stop offset="35%" stop-color="#E6C778"/>
-      <stop offset="65%" stop-color="#C89E44"/>
-      <stop offset="100%" stop-color="#7A591A"/>
+    <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8E6B27"/>
+      <stop offset="40%" stop-color="#DEC58B"/>
+      <stop offset="70%" stop-color="#B89347"/>
+      <stop offset="100%" stop-color="#75561C"/>
     </linearGradient>
-    <radialGradient id="halo" cx="50%" cy="42%" r="42%">
-      <stop offset="0%" stop-color="#F7D9DF" stop-opacity="0.28"/>
-      <stop offset="60%" stop-color="#C89E44" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#5B0E14" stop-opacity="0"/>
+    <radialGradient id="ambient-warm" cx="50%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#DEC58B" stop-opacity="0.2"/>
+      <stop offset="65%" stop-color="#8E1F27" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#2E0509" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="600" height="750" fill="url(#bg)"/>
-  <rect width="600" height="750" fill="url(#halo)"/>
-  <!-- Ornate inner arch -->
-  <path d="M52 710 V290 C52 140 165 44 300 44 C435 44 548 140 548 290 V710 Z" fill="none" stroke="url(#gold)" stroke-width="3" opacity="0.85"/>
-  <path d="M68 700 V295 C68 158 174 62 300 62 C426 62 532 158 532 295 V700 Z" fill="none" stroke="url(#gold)" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.65"/>
-  <!-- Sacred Mandala behind couple -->
-  <g transform="translate(300 315)" opacity="0.24" stroke="#E6C778" fill="none">
-    <circle r="155" stroke-width="1.5"/>
-    <circle r="130" stroke-width="1" stroke-dasharray="4 6"/>
-    <circle r="95" stroke-width="1.5"/>
-    <path d="M0-155 L20-125 L0-95 L-20-125 Z M0 155 L20 125 L0 95 L-20 125 Z M-155 0 L-125 20 L-95 0 L-125-20 Z M155 0 L125 20 L95 0 L125-20 Z" fill="#E6C778" opacity="0.35"/>
+  <rect width="600" height="750" fill="url(#bg-hero)"/>
+  <rect width="600" height="750" fill="url(#ambient-warm)"/>
+  <!-- Architectural Arch Frame -->
+  <path d="M48 708 V292 C48 142 162 42 300 42 C438 42 552 142 552 292 V708 Z" fill="none" stroke="url(#gold-foil)" stroke-width="2.2" opacity="0.88"/>
+  <path d="M64 694 V296 C64 156 172 58 300 58 C428 58 536 156 536 296 V694 Z" fill="none" stroke="url(#gold-foil)" stroke-width="1" stroke-dasharray="5 5" opacity="0.6"/>
+  <!-- Sacred Geometric Lotus Mandala Crest -->
+  <g transform="translate(300 322)" stroke="url(#gold-foil)" fill="none">
+    <circle r="138" stroke-width="1.2" opacity="0.45"/>
+    <circle r="112" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.55"/>
+    <circle r="86" stroke-width="1.5" opacity="0.75"/>
+    <!-- Interlocking Wedding Rings -->
+    <circle cx="-32" cy="0" r="46" stroke-width="2" opacity="0.9"/>
+    <circle cx="32" cy="0" r="46" stroke-width="2" opacity="0.9"/>
+    <!-- Delicate Lotus Petals at Cardinal Points -->
+    <path d="M0-138 L10-116 L0-94 L-10-116 Z" fill="#B89347" opacity="0.4"/>
+    <path d="M0 138 L10 116 L0 94 L-10 116 Z" fill="#B89347" opacity="0.4"/>
+    <path d="M-138 0 L-116 10 L-94 0 L-116-10 Z" fill="#B89347" opacity="0.4"/>
+    <path d="M138 0 L116 10 L94 0 L116-10 Z" fill="#B89347" opacity="0.4"/>
+    <text y="11" text-anchor="middle" fill="#EDE0BA" stroke="none" font-family="'Noto Serif Devanagari', serif" font-size="34" font-weight="700">मो × भो</text>
   </g>
-  <!-- Stylized Marathi Couple Silhouettes with Mundavalya & Pheta -->
-  <g transform="translate(300 365)">
-    <!-- Groom (left) -->
-    <g transform="translate(-62 0)">
-      <path d="M-42 155 C-44 85 -28 45 0 45 C28 45 44 85 42 155 Z" fill="#FBF6EA" opacity="0.92"/>
-      <path d="M-36 60 Q0 92 36 60" fill="none" stroke="#C89E44" stroke-width="4"/>
-      <circle cx="0" cy="12" r="28" fill="#E8C6A8"/>
-      <!-- Pheta -->
-      <path d="M-32 4 C-34 -24 -12 -38 14 -34 C34 -30 38 -8 30 6 C14 -2 -14 -2 -32 4 Z" fill="#A3242C" stroke="#E6C778" stroke-width="2"/>
-      <path d="M18 -30 L34 -46 L26 -14 Z" fill="#E6C778"/>
-      <!-- Mundavalya -->
-      <path d="M-24 2 Q0 12 24 2" fill="none" stroke="#FFFDF7" stroke-width="2.5" stroke-dasharray="3 3"/>
-      <path d="M-25 4 L-28 34 M25 4 L28 34" stroke="#FFFDF7" stroke-width="2" stroke-dasharray="3 3"/>
-    </g>
-    <!-- Bride (right) -->
-    <g transform="translate(62 8)">
-      <path d="M-44 147 C-42 78 -26 42 0 42 C26 42 42 78 44 147 Z" fill="#A3242C" stroke="#E6C778" stroke-width="1.8"/>
-      <path d="M-34 56 Q0 88 34 56" fill="none" stroke="#E6C778" stroke-width="3.5"/>
-      <circle cx="0" cy="10" r="26" fill="#EAC8AC"/>
-      <!-- Ambada / hair bun + Gajra -->
-      <circle cx="14" cy="-12" r="14" fill="#2A0508"/>
-      <path d="M-26 6 C-26 -18 26 -18 26 6" fill="#2A0508"/>
-      <path d="M4 -20 A16 16 0 0 1 26 -2" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
-      <!-- Bindi & Mundavalya -->
-      <circle cx="0" cy="4" r="2.8" fill="#A3242C"/>
-      <path d="M-22 0 Q0 9 22 0" fill="none" stroke="#FFFDF7" stroke-width="2.2" stroke-dasharray="3 3"/>
-      <path d="M-22 2 L-25 32 M22 2 L25 32" stroke="#FFFDF7" stroke-width="1.8" stroke-dasharray="3 3"/>
-    </g>
-    <!-- Varmala connecting -->
-    <path d="M-84 74 Q-62 128 -38 74" fill="none" stroke="#F7D9DF" stroke-width="6" stroke-linecap="round"/>
-    <path d="M38 82 Q62 132 86 82" fill="none" stroke="#F7D9DF" stroke-width="6" stroke-linecap="round"/>
-  </g>
-  <!-- Bottom Ribbon Text -->
-  <g transform="translate(300 612)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
-    <text y="0" fill="#E6C778" font-size="24" font-weight="700">चि. सौ. कां. ऋतिका व चि. प्रतिक</text>
-    <text y="34" fill="#F7D9DF" font-size="16" opacity="0.9">॥ शुभविवाह — वधू-वर छायाचित्र चौकट ॥</text>
+  <!-- Refined Typography Caption -->
+  <g transform="translate(300 584)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
+    <text y="0" fill="#DEC58B" font-size="24" font-weight="700">चि. सौ. कां. ऋतिका व चि. प्रतिक</text>
+    <text y="34" fill="#EED7DA" font-size="15" opacity="0.88">॥ शुभविवाह — वधू-वर छायाचित्र चौकट ॥</text>
   </g>
 </svg>

@@ -1,41 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FDF0F2"/>
-      <stop offset="55%" stop-color="#FBF6EA"/>
-      <stop offset="100%" stop-color="#F5E5D0"/>
+    <linearGradient id="bg-b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F3EAD7"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7A591A"/>
-      <stop offset="50%" stop-color="#D6B56A"/>
-      <stop offset="100%" stop-color="#7A591A"/>
+    <linearGradient id="gold-b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#75561C"/>
+      <stop offset="50%" stop-color="#CEAE68"/>
+      <stop offset="100%" stop-color="#75561C"/>
     </linearGradient>
   </defs>
-  <rect width="600" height="750" fill="url(#bg)"/>
-  <path d="M46 704 V280 C46 135 160 44 300 44 C440 44 554 135 554 280 V704 Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
-  <path d="M62 690 V284 C62 152 168 62 300 62 C432 62 538 152 538 284 V690 Z" fill="none" stroke="#A3242C" stroke-width="1.2" opacity="0.5"/>
-  <!-- Lotus & Paithani motif -->
-  <g transform="translate(300 320)">
-    <circle r="130" fill="#F7D9DF" opacity="0.45"/>
-    <circle r="102" fill="none" stroke="#C89E44" stroke-width="1.5" stroke-dasharray="5 5"/>
-    <!-- Traditional Marathi Bride Silhouette with Nath & Shalu -->
-    <path d="M-85 180 C-78 80 -45 36 0 36 C45 36 78 80 85 180 Z" fill="#A3242C"/>
-    <path d="M-70 72 Q0 130 70 72" fill="none" stroke="#E6C778" stroke-width="5"/>
-    <path d="M-52 110 Q0 156 52 110" fill="none" stroke="#E6C778" stroke-width="2.5" opacity="0.8"/>
-    <circle cx="0" cy="-14" r="44" fill="#EAC8AC"/>
-    <path d="M-44 -18 C-44 -60 44 -60 44 -18 Z" fill="#2A0508"/>
-    <circle cx="28" cy="-42" r="20" fill="#2A0508"/>
-    <path d="M12 -56 A22 22 0 0 1 46 -28" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round"/>
-    <!-- Chandra Bindi & Nath -->
-    <circle cx="0" cy="-24" r="4" fill="#A3242C"/>
-    <circle cx="11" cy="-6" r="7" fill="none" stroke="#C89E44" stroke-width="2.2"/>
-    <circle cx="17" cy="-4" r="2.2" fill="#A3242C"/>
-    <!-- Mundavalya -->
-    <path d="M-38 -28 Q0 -16 38 -28" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-dasharray="4 4"/>
-    <path d="M-38 -26 L-44 22 M38 -26 L44 22" stroke="#FFFDF7" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <rect width="600" height="750" fill="url(#bg-b)"/>
+  <path d="M46 704 V280 C46 135 160 44 300 44 C440 44 554 135 554 280 V704 Z" fill="none" stroke="url(#gold-b)" stroke-width="2.4"/>
+  <path d="M62 690 V284 C62 152 168 62 300 62 C432 62 538 152 538 284 V690 Z" fill="none" stroke="#8E1F27" stroke-width="1" opacity="0.45"/>
+  <!-- Traditional Maharashtrian Lotus & Nath Filigree Crest -->
+  <g transform="translate(300 320)" fill="none">
+    <circle r="118" fill="#EED7DA" fill-opacity="0.32"/>
+    <circle r="94" stroke="#B89347" stroke-width="1.4" stroke-dasharray="4 5"/>
+    <circle r="68" stroke="#8E1F27" stroke-width="1.6" opacity="0.65"/>
+    <!-- Ornate Nath / Lotus Emblem -->
+    <path d="M0-54 C24-22 24 14 0 38 C-24 14 -24-22 0-54 Z" fill="#8E1F27" opacity="0.16" stroke="#8E1F27" stroke-width="1.6"/>
+    <path d="M-44 0 C-18-24 18-24 44 0 C18 24 -18 24 -44 0 Z" fill="#B89347" opacity="0.18" stroke="#B89347" stroke-width="1.6"/>
+    <circle r="12" fill="#8E1F27" stroke="#DEC58B" stroke-width="2"/>
   </g>
-  <g transform="translate(300 600)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
-    <text y="0" fill="#5B0E14" font-size="25" font-weight="700">चि. सौ. कां. ऋतिका (सेजल)</text>
-    <text y="34" fill="#946E22" font-size="16">वधू छायाचित्र चौकट (वास्तविक छायाचित्र येथे जोडावे)</text>
+  <g transform="translate(300 578)" text-anchor="middle" font-family="'Noto Serif Devanagari', serif">
+    <text y="0" fill="#540E15" font-size="25" font-weight="700">चि. सौ. कां. ऋतिका (सेजल)</text>
+    <text y="34" fill="#8E6B27" font-size="15">वधू छायाचित्र चौकट</text>
   </g>
 </svg>
