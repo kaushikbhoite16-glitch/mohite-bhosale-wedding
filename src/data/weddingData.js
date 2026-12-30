@@ -232,73 +232,12 @@ export const WEDDING_DATA = {
     ],
   },
 
-  // छायाचित्र दालन — केवळ वधू, वर आणि वधू-वरांची एकत्रित छायाचित्रे
-  // वास्तविक छायाचित्रे (JPG/JPEG/PNG/WEBP) public/images/bride, groom, couple मध्ये ठेवून खालील यादीत पथ जोडावेत
+  // छायाचित्र दालन — केवळ वधू आणि वर यांच्या एकत्रित छायाचित्रांसाठी एकच दालन
+  // वास्तविक छायाचित्रे (JPG, JPEG, PNG, WEBP) public/images/couple/ मध्ये ठेवून खालील यादीत जोडावीत:
+  // उदाहरण: { id: 'couple-1', src: '/images/couple/photo-1.jpg', title: 'वधू-वर एकत्रित छायाचित्र' }
   gallerySubtitle: 'वधू-वरांच्या सुंदर आठवणी',
 
-  galleryCategories: [
-    { id: 'all', label: 'सर्व छायाचित्रे' },
-    { id: 'bride', label: 'वधूची छायाचित्रे' },
-    { id: 'groom', label: 'वराची छायाचित्रे' },
-    { id: 'couple', label: 'वधू-वरांची एकत्रित छायाचित्रे' },
-  ],
-
-  galleryPhotos: [
-    {
-      id: 'bride-1',
-      category: 'bride',
-      categoryLabel: 'वधूची छायाचित्रे',
-      title: 'चि. सौ. कां. ऋतिका (सेजल)',
-      caption: 'सौंदर्य आणि पारंपरिक मराठी साज — वधू छायाचित्र',
-      src: '/images/bride/bride-1.svg',
-      isPlaceholder: true,
-    },
-    {
-      id: 'bride-2',
-      category: 'bride',
-      categoryLabel: 'वधूची छायाचित्रे',
-      title: 'पारंपरिक नथ व शालू साज',
-      caption: 'मंगल क्षणांची गोड आठवण — वधू छायाचित्र',
-      src: '/images/bride/bride-2.svg',
-      isPlaceholder: true,
-    },
-    {
-      id: 'groom-1',
-      category: 'groom',
-      categoryLabel: 'वराची छायाचित्रे',
-      title: 'चि. प्रतिक (तानाजी)',
-      caption: 'मंगलमय व्यक्तिमत्त्व आणि रुबाब — वर छायाचित्र',
-      src: '/images/groom/groom-1.svg',
-      isPlaceholder: true,
-    },
-    {
-      id: 'groom-2',
-      category: 'groom',
-      categoryLabel: 'वराची छायाचित्रे',
-      title: 'मराठमोळा फेटा व राजेशाही थाट',
-      caption: 'सुवर्ण स्मृती — वर छायाचित्र',
-      src: '/images/groom/groom-2.svg',
-      isPlaceholder: true,
-    },
-    {
-      id: 'couple-1',
-      category: 'couple',
-      categoryLabel: 'वधू-वरांची एकत्रित छायाचित्रे',
-      title: 'ऋतिका व प्रतिक — मंगल बंधन',
-      caption: 'दोन्ही मनांचा सुंदर प्रवास — वधू-वर एकत्रित छायाचित्र',
-      src: '/images/couple/couple-1.svg',
-      isPlaceholder: true,
-    },
-    {
-      id: 'couple-2',
-      category: 'couple',
-      categoryLabel: 'वधू-वरांची एकत्रित छायाचित्रे',
-      title: 'शुभमंगल स्मृती',
-      caption: 'सप्तरंगी स्नेहाचे बंधन — वधू-वर एकत्रित छायाचित्र',
-      src: '/images/couple/couple-2.svg',
-      isPlaceholder: true,
-    },
-  ],
+  galleryPhotos: [],
 
   music: {
     songTitle: 'कुडमयी',
